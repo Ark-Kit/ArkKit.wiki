@@ -123,7 +123,7 @@ ark.start()
 ```
 
 
-#### Displaying the game
+## Displaying the game
 
 Ark provides a way to render the game out of the box.
 
