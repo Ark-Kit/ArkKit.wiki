@@ -1,4 +1,4 @@
-#### Introduction
+# Introduction
 
 When creating a game with Ark, it is helpful to be familiarized with three architectural patterns:
 
@@ -9,7 +9,7 @@ When creating a game with Ark, it is helpful to be familiarized with three archi
 Underlying, Ark implements its version of a marriage between Flux and ECS for domain logic. All app logic in Ark uses the ECS paradigm and Flux architecture. Ark uses the MVVM architecture (by wrapping Flux + ECS as its model) to render the game to the View.
 
 
-#### Initialising game state
+# Initialising game state
 
 To illustrate how to define a game with Ark, we use a simple vending machine game as shown below:
 
@@ -39,7 +39,7 @@ var blueprint = ArkBlueprint(frameWidth: 820, frameHeight: 1_180) // tells the b
 * If you want to name your entity, we encourage you to assign a `NameComponent` instead.
 
 
-#### Updating game state
+# Updating game state
 
 > Games in Ark are driven by *events*. Whenever an *event* happens, *actions* are performed in response.
 
@@ -103,7 +103,7 @@ Through these rules, the game developer is defining the events that move the sta
 
 
 
-#### Starting the game
+# Starting the game
 
 To start the game, we create an `Ark` instance with the completed blueprint.
 
@@ -130,7 +130,7 @@ Ark provides a way to render the game out of the box.
 While this is optional, this is the *recommended* way to display games created with Ark.
 
 
-##### Representing viewable objects
+# Representing viewable objects
 
 To make entities in our game viewable, we attach `RenderableComponent`s, which represent primitives like:
 - Shapes
@@ -171,7 +171,7 @@ let blueprint = ArkBlueprint(frameWidth: 820, frameHeight: 1_180)
 })
 ```
 
-##### Placing/positioning viewable objects
+## Placing/positioning viewable objects
 
 Objects are placed either on the *screen* or the *canvas*.
 
@@ -195,13 +195,13 @@ RenderableComponent()
 ```
 
 
-##### Custom components
+## Custom components
  
 Custom components can be created by conforming to the `RenderableComponent` protocol.
 
 The `CanvasRenderer` will need to be extended to provide the mapping of the `RenderableComponent` into a `Renderable` so that the component can be rendered.
 
-#### Animating values
+# Animating values
 
 Keyframe-based animations can be created easily using `ArkAnimationKit`.
 
@@ -267,7 +267,7 @@ let explosionAnimationInstance = ArkAnimation()
 
 ```
 
-##### Updating animations
+## Updating animations
 
 Animation instances are played by updating their `elapsedDelta`. `ArkAnimationKit` provides a convenience component which allows animations to be attached to any entity.
 
@@ -295,7 +295,7 @@ ecs.upsertComponent(animationsComponent, to: entity)
 
 ```
 
-#### Handling animation changes
+## Handling animation changes
 
 Keyframe changes are handled via attaching `onUpdate` and `onComplete` callback functions to animation instances. `onUpdate` is called for every frame change, including the last. `onComplete` is called for the last frame
 
@@ -320,14 +320,14 @@ let animationInstance = ArkAnimation()
 ```
 
 
-##### Destroying animations
+## Destroying animations
 
 Animation instances can be marked for destroyal via `animationInstance.markForDestroyal()`.
 
-#### Adding sounds
+# Adding sounds
 The playing and stopping of sounds is done in an event-driven way and can be specified via rules in ArkBlueprint.
 
-##### Defining a new sound
+## Defining a new sound
 New sounds can be defined by implementing the `Sound` protocol.
 ```swift
 struct SomeSoundEffect: Sound {
@@ -337,7 +337,7 @@ struct SomeSoundEffect: Sound {
 }
 ```
 
-##### Playing a sound
+## Playing a sound
 ```swift
 // Play SomeSoundEffect on EventA
 ArkBlueprint()
@@ -347,7 +347,7 @@ ArkBlueprint()
 ```
 Multiple instances of the same sound can be playing at any one point of time.
 
-##### Stopping a sound
+## Stopping a sound
 ```swift
 // To stop a particular sound, a unique audioplayer UUID should be
 // passed into the `play` method. This enables granular control over
@@ -364,13 +364,13 @@ ArkBlueprint()
 ```
 If no `playerId` is passed into the `.stop` method, all instances of the given sound will be stopped.
 
-#### Defining game physics
+# Defining game physics
 
 Ark comes with a 2D physics engine that can simulate physics interactions.
 
 An entity can participate in the game's physics world by having a `PhysicsComponent`, `PositionComponent` and `RotationComponent`.
 
-##### Physical properties available:
+## Physical properties available:
 The `PhysicsComponent` in the ArkPhysicsKit provides a comprehensive set of properties to define the physics characteristics of entities within a game or simulation environment. 
 - Shape: Determines the geometric form of the physics body (circle, rectangle)
 - Size: Specifies the dimensions for a rectangle shape.
@@ -390,7 +390,7 @@ The `PhysicsComponent` in the ArkPhysicsKit provides a comprehensive set of prop
 - toBeRemoved: A boolean marking an entity to be removed in the simulation.
 
 
-##### Setting up collision bitmasks
+## Setting up collision bitmasks
 ```swift
 enum TankGamePhysicsCategory {
     static let none: UInt32 = 0
@@ -402,7 +402,7 @@ enum TankGamePhysicsCategory {
 }
 
 ```
-##### Creating a physics body
+## Creating a physics body
 Example of an entity to be added into the physics simulation:
 ```swift  
 ecsContext.createEntity(with: [
@@ -429,6 +429,6 @@ ecsContext.createEntity(with: [
 
 ```
 
-##### Destroying entities with physics bodies
+## Destroying entities with physics bodies
 
 To destroy an entity with a physics body, you can mark it to be destroyed via setting `PhysicsComponent.toBeRemoved` to `true`
