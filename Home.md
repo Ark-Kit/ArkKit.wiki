@@ -20,7 +20,7 @@ ArkKit is a 2D iOS game development framework, offering seamless creation of eng
 ### Provided ArkUIKitLibrary
 - Baseline UI: Utilises our provided UIKit library to avoid re-coding game elements.
 ## Why Choose ArkKit?
-- Framework Agnostic: Integrate seamlessly with various development frameworks, offering flexibility and adaptability.
+- Adaptable to any iOS UI frameworks: Integrate seamlessly with various development frameworks, like `UIKit` or `SwiftUI`, offering flexibility and adaptability.
 - Efficiency: Streamline development with our comprehensive tools.
 - Engagement: Create captivating minigames with dynamic gameplay.
 - Versatility: ArkKit covers everything from basic rendering to advanced physics.
