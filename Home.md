@@ -5,13 +5,12 @@ ArkKit is a 2D iOS game development framework, offering seamless creation of eng
 ## Key Features
 ### Game Definition
 - Effortless Setup: Define your game's structure and mechanics effortlessly with `ArkBlueprint`.
-- Smooth Loading to Any View: Easy integration with your existing app by passing in your View to `Ark`.
+- Efficient Initialization: Start your game seamlessly with `Ark` by passing in the View to load the game to and the defined blueprint.
 ### Dynamic Gameplay
 - Simple Rule Creation: Easily craft rules for dynamic gameplay triggered by events or time-based updates.
 ### Seamless Display
 - Flexible Rendering: Define components effortlessly with `RenderableComponent`s and `RenderableBuilder` for smooth integration.
 - Dynamic Camera: Enhance gameplay immersion with dynamic entity tracking with `ArkCamera`.
-- Efficient Initialization: Start your game seamlessly with `Ark`.
 ### Advanced Support
 - Realistic Gameplay: Experience enhanced realism with physics integration.
 - Immersive Elements: Enjoy keyframe animations and immersive audio.
