@@ -5,7 +5,7 @@ ArkKit is a 2D iOS game development framework, offering seamless creation of eng
 ## Key Features
 ### Game Definition
 - Effortless Setup: Define your game's structure and mechanics effortlessly with ArkBlueprint.
-- Smooth Gameplay: Enjoy seamless gameplay thanks to our efficient Entity-Component-System architecture.
+- Smooth Gameplay: Enjoy seamless gameplay.
 ### Dynamic Gameplay
 - Simple Rule Creation: Easily craft rules for dynamic gameplay triggered by events or time-based updates.
 ### Seamless Display
