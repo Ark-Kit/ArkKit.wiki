@@ -610,41 +610,28 @@ To destroy an entity with a physics body, you can mark it to be destroyed via se
 
 ## Configure Multiplayer across Devices
 
-To initiate multiplayer mode, the `multiplayer` function is invoked on an `Ark` instance with a specific `serviceName`. This `serviceName` acts as a unique identifier, ensuring that devices are matched correctly for multiplayer sessions.
+To configure multiplayer across devices, Ark supports a P2P network protocol.
 
+### Configuring P2P Network
 ```swift
-var ark = Ark(rootView: rootView, blueprint: blueprint)
-
-// Enable multiplayer functionality by calling the 'multiplayer' method.
-// The 'serviceName' parameter is crucial for matching this instance with other devices participating in the same multiplayer session.
-ark?.multiplayer(serviceName: "multiplayerService")
+blueprint
+.supportNetworkMultiPlayer(
+    roomName: "Any-Room-Name-of-Your-Choice", numberOfPlayers: 2
+)
 ```
+Under the hood, the `roomName` parameter is used as part of the secret to decrypt the network messages. Hence, only devices holding the same `roomName` can communicate with each other.
 
-
-For components and events to be synchronized across devices in multiplayer mode, they must conform to specific protocols. 
-
-The `SendableComponent` protocol ensures components are suitable for network transmission. 
-
-Events require conformance to both `ArkSerializableEvent` for event handling and `ArkSerializableEventData` for data serialization. 
+### Configuring Player-Specific setup
+Ark automatically syncs the states across the devices. However, devs may not want to sync all states (e.g. controls of each player, etc). 
 
 ```swift
-// Define a component that can be synchronized over the network in multiplayer sessions.
-// Components must conform to 'SendableComponent' to ensure they are serializable and can be transmitted between devices.
-struct LockableComponent: SendableComponent {
-    let isLocked: Bool  // Indicates whether the associated entity is locked or unlocked.
+blueprint
+.setupPlayer { context in
+    // set up defined here will only be executed
+    // for one player device.
 }
-
-// Define the data structure for a lock event, adhering to 'ArkSerializableEventData'.
-// This ensures the event data can be serialized and sent across the network.
-struct LockEventData: ArkSerializableEventData {
-    var lock: Bool  // Represents the desired lock state.
+.setupPlayer { context in
+    // chain multiple setupPlayers to set up
+    // for other devices.
 }
-
-// Define an event for changing the lock state, conforming to 'ArkSerializableEvent'.
-// This allows the event to be recognized, serialized, and handled within the multiplayer framework.
-struct LockEvent: ArkSerializableEvent {
-    var eventData: LockEventData  // The data associated with the lock event.
-    var priority: Int? 
-}
-
 ```
